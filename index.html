@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI 黄历</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero widget-card" aria-label="AI 黄历">
+        <div class="hero-media" aria-hidden="true">
+          <img src="./assets/ai-almanac-hero.png" alt="" />
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow">Techno Mystic Widget</p>
+          <h1>AI 黄历</h1>
+          <p class="subtitle">今日谁掌键，谁先别发疯。</p>
+        </div>
+      </section>
+
+      <section class="toolbar widget-card" aria-label="日期与事项">
+        <div class="field">
+          <label for="datePicker">日期</label>
+          <input id="datePicker" type="date" />
+        </div>
+        <div class="field field-grow">
+          <label for="taskInput">事项</label>
+          <input id="taskInput" type="text" maxlength="42" placeholder="重构、发版、写测试、调模型..." />
+        </div>
+        <button class="icon-button" id="todayButton" type="button" title="回到今日" aria-label="回到今日">今</button>
+        <button class="icon-button reroll-button" id="rerollButton" type="button" title="重新抽签" aria-label="重新抽签">抽</button>
+      </section>
+
+      <section class="llm-panel widget-card" aria-label="模型设置">
+        <div class="section-title">
+          <span>模型加持</span>
+          <small id="llmStatus">未连接</small>
+        </div>
+        <div class="model-strip">
+          <p class="model-hint" id="modelHint">有密钥会自动尝试模型；失败就用算法版，别慌。</p>
+          <div class="model-actions">
+            <button class="ghost-button" id="settingsButton" type="button" aria-expanded="false">换大师</button>
+          </div>
+        </div>
+        <div class="llm-form" id="settingsPanel" hidden>
+          <div class="field">
+            <label for="providerSelect">模型</label>
+            <select id="providerSelect">
+              <option value="deepseek">DeepSeek</option>
+              <option value="custom">OpenAI-compatible</option>
+            </select>
+          </div>
+          <div class="field endpoint-field">
+            <label for="endpointInput">接口</label>
+            <input id="endpointInput" type="url" />
+          </div>
+          <div class="field">
+            <label for="modelInput">名称</label>
+            <input id="modelInput" type="text" />
+          </div>
+          <div class="field">
+            <label for="apiKeyInput">密钥</label>
+            <input id="apiKeyInput" type="password" placeholder="sk-..." autocomplete="off" />
+          </div>
+          <button class="ghost-button" id="clearKeyButton" type="button" title="清除本地密钥" aria-label="清除本地密钥">清</button>
+          <button class="ghost-button bless-button" id="generateButton" type="button">加持</button>
+        </div>
+      </section>
+
+      <section class="result-grid">
+        <article class="verdict-panel widget-card">
+          <div class="date-line" id="dateLine"></div>
+          <p class="seal" id="sealText"></p>
+          <h2 id="verdictTitle"></h2>
+          <p class="oracle" id="oracleText"></p>
+          <div class="score-row" aria-label="今日指数">
+            <div>
+              <span id="clarityScore"></span>
+              <small>思路</small>
+            </div>
+            <div>
+              <span id="contextScore"></span>
+              <small>上下文</small>
+            </div>
+            <div>
+              <span id="mergeScore"></span>
+              <small>合并</small>
+            </div>
+          </div>
+        </article>
+
+        <article class="astro-panel widget-card">
+          <div class="section-title">
+            <span>星座占卜</span>
+            <small id="astroTone"></small>
+          </div>
+          <div class="astro-orbit" aria-label="今日星座">
+            <div class="astro-sign" id="astroSign"></div>
+            <div>
+              <p class="astro-aspect" id="astroAspect"></p>
+              <p class="astro-text" id="astroText"></p>
+            </div>
+          </div>
+          <div class="astro-chips">
+            <span id="luckyColor"></span>
+            <span id="luckyMeme"></span>
+            <span id="luckyDirection"></span>
+          </div>
+        </article>
+      </section>
+
+      <section class="ritual widget-card">
+        <div>
+          <p class="eyebrow">一事一占</p>
+          <h2 id="taskTitle">今日事项签</h2>
+        </div>
+        <p id="taskReading"></p>
+      </section>
+
+      <section class="detail-grid">
+        <article class="list-panel good widget-card">
+          <div class="section-title">
+            <span>宜</span>
+            <small id="goodCount"></small>
+          </div>
+          <ul id="goodList"></ul>
+        </article>
+
+        <article class="list-panel bad widget-card">
+          <div class="section-title">
+            <span>忌</span>
+            <small id="badCount"></small>
+          </div>
+          <ul id="badList"></ul>
+        </article>
+
+        <article class="meta-panel widget-card">
+          <dl>
+            <div>
+              <dt>吉时</dt>
+              <dd id="luckyTime"></dd>
+            </div>
+            <div>
+              <dt>星宿</dt>
+              <dd id="starHost"></dd>
+            </div>
+            <div>
+              <dt>冲煞</dt>
+              <dd id="conflict"></dd>
+            </div>
+            <div>
+              <dt>开光</dt>
+              <dd id="blessing"></dd>
+            </div>
+          </dl>
+        </article>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
